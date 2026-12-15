@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Lean 4 基础">
+  <article class="prose max-w-none">
+    <h1>Lean 4 基础：命题即类型</h1>
+    <p>Lean 4 既是编程语言，也是交互式定理证明器。在 Lean 中，定理是类型，证明是该类型的项，由小内核检查。</p>
+
+    <h2>第一个证明</h2>
+    <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto text-sm"><code>theorem easy : 2 + 2 = 4 := by
+  rfl
+
+#check easy
+</code></pre>
+    <p class="text-sm text-gray-600">在 <a href="https://live.lean-lang.org" class="text-blue-600" target="_blank">live.lean-lang.org</a> 打开 Playground 尝试。</p>
+
+    <h2>关键概念</h2>
+    <ul>
+      <li><code>#eval</code> 计算表达式</li>
+      <li><code>#check</code> 查看类型</li>
+      <li><code>theorem ... := by</code> 开始证明</li>
+      <li><code>rfl</code> 闭合相等性目标</li>
+    </ul>
+
+    <div class="bg-green-50 p-4 rounded-lg my-4">
+      <p class="font-medium">小测验</p>
+      <p class="text-sm">为什么 <code>n + 0 = n</code> 可以用 rfl，而 <code>0 + n = n</code> 不行？</p>
+      <button id="quiz" class="mt-2 px-3 py-1 bg-green-600 text-white rounded text-sm">查看解释</button>
+      <div id="quiz-ans" class="hidden mt-2 text-sm">因为 Nat 的加法是按第一个参数递归定义的，n + 0 可计算，0 + n 需要归纳。</div>
+    </div>
+
+    <script>
+      document.getElementById('quiz')?.addEventListener('click', () => {
+        document.getElementById('quiz-ans')?.classList.toggle('hidden');
+      });
+    </script>
+  </article>
+</Base>

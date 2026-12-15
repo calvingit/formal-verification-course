@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="TLA+ 入门">
+  <article class="prose max-w-none">
+    <h1>什么是 TLA+ 与模型检验</h1>
+    <p>TLA+（Temporal Logic of Actions）由 Leslie Lamport 发明，用于描述并发与分布式系统的行为，并用模型检验器 TLC 穷举所有可能的状态转换。</p>
+
+    <h2>核心概念</h2>
+    <ul>
+      <li><strong>状态（State）</strong>：系统在某一时刻的变量取值。</li>
+      <li><strong>动作（Action）</strong>：从当前状态到下一状态的转换。</li>
+      <li><strong>不变量（Invariant）</strong>：在所有可达状态都必须成立的性质。</li>
+      <li><strong>反例（Counterexample）</strong>：TLC 找到的违反不变量的具体步骤序列。</li>
+    </ul>
+
+    <h2>简单示例：Agent 保存结果</h2>
+    <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto text-sm"><code>---- MODULE AgentSave ----
+EXTENDS Integers
+VARIABLES state, score, saved
+
+Init == state = "running" /\\ score = 0 /\\ saved = 0
+
+Finish == state = "running" /\\ state' = "celebrating" /\\ score' = score + 100
+Save   == state = "celebrating" /\\ state' = "done" /\\ saved' = score
+Restart== state = "celebrating" /\\ state' = "running" /\\ score' = 0
+
+Next == Finish \\/ Save \\/ Restart
+Invariant == state = "done" =&gt; saved = score
+====</code></pre>
+
+    <div class="bg-blue-50 p-4 rounded-lg my-4">
+      <p class="font-medium">交互练习</p>
+      <p class="text-sm mt-1">思考：TLC 会找到什么样的反例？为什么普通测试很难发现？</p>
+      <button id="reveal" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-sm">显示答案</button>
+      <div id="answer" class="hidden mt-2 text-sm">TLC 会找到 Finish → Restart 的轨迹，导致 score 被清零而 saved 仍为 0。Autopilot 通常按固定顺序执行，不会随机插入 Restart。</div>
+    </div>
+
+    <script>
+      document.getElementById('reveal')?.addEventListener('click', () => {
+        document.getElementById('answer')?.classList.toggle('hidden');
+      });
+    </script>
+  </article>
+</Base>

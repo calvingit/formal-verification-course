@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="TLA+ vs Lean 4">
+  <h1 class="text-3xl font-bold mb-6">TLA+ 与 Lean 4 对比</h1>
+  
+  <div class="overflow-x-auto bg-white rounded-xl shadow">
+    <table class="min-w-full">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="px-4 py-3 text-left">维度</th>
+          <th class="px-4 py-3 text-left text-blue-600">TLA+</th>
+          <th class="px-4 py-3 text-left text-green-600">Lean 4</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y">
+        <tr>
+          <td class="px-4 py-3 font-medium">核心机制</td>
+          <td class="px-4 py-3">模型检验，穷举交错</td>
+          <td class="px-4 py-3">定理证明，内核检查</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium">最擅长</td>
+          <td class="px-4 py-3">并发、时序、竞态、崩溃恢复</td>
+          <td class="px-4 py-3">普遍不变量、算术、语义契约</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium">输出</td>
+          <td class="px-4 py-3">反例轨迹</td>
+          <td class="px-4 py-3">机器可检查证明</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium">Agent 场景</td>
+          <td class="px-4 py-3">多会话写文件、重试队列</td>
+          <td class="px-4 py-3">工作流 pre/post、权限守卫</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium">学习曲线</td>
+          <td class="px-4 py-3">PlusCal 较友好</td>
+          <td class="px-4 py-3">需要理解依赖类型</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-8 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
+    <p class="font-medium">实践建议</p>
+    <p class="mt-1 text-sm">用 TLA+ 发现顺序问题，用 Lean 4 证明关键不变量。两者结合效果最好。</p>
+  </div>
+</Base>

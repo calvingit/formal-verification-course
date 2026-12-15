@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="学习进度">
+  <h1 class="text-3xl font-bold mb-6">你的学习进度</h1>
+  <p class="mb-4 text-gray-600">进度保存在浏览器本地（localStorage）。</p>
+  
+  <div id="progress" class="space-y-3">
+    <p class="text-sm">加载中...</p>
+  </div>
+
+  <script>
+    const lessons = [
+      { id: 'tla-intro', name: 'TLA+ 入门' },
+      { id: 'lean-intro', name: 'Lean 4 基础' },
+    ];
+    const done = JSON.parse(localStorage.getItem('fv-progress') || '[]');
+    const container = document.getElementById('progress');
+    container.innerHTML = lessons.map(l => `
+      <div class="flex items-center gap-3 bg-white p-3 rounded shadow">
+        <input type="checkbox" data-id="${l.id}" ${done.includes(l.id) ? 'checked' : ''} class="w-5 h-5" />
+        <span>${l.name}</span>
+      </div>
+    `).join('');
+    container.querySelectorAll('input').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const id = cb.dataset.id;
+        let arr = JSON.parse(localStorage.getItem('fv-progress') || '[]');
+        if (cb.checked) arr.push(id);
+        else arr = arr.filter(x => x !== id);
+        localStorage.setItem('fv-progress', JSON.stringify([...new Set(arr)]));
+      });
+    });
+  </script>
+</Base>
