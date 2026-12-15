@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="TLA+ 模块">
+  <h1 class="text-3xl font-bold mb-6">TLA+ 模块：模型检验与并发状态机</h1>
+  <p class="mb-6 text-gray-600">学习如何用 TLA+/PlusCal 描述系统，并用 TLC 穷举所有可能的事件顺序。</p>
+
+  <div class="space-y-4">
+    <a href="/lessons/tla-intro" class="block bg-white p-4 rounded-lg shadow hover:shadow-md">
+      <h3 class="font-semibold">1. 什么是 TLA+ 与模型检验</h3>
+      <p class="text-sm text-gray-600">状态、动作、不变量与反例轨迹</p>
+    </a>
+    <a href="/lessons/tla-pluscal" class="block bg-white p-4 rounded-lg shadow hover:shadow-md">
+      <h3 class="font-semibold">2. PlusCal 入门</h3>
+      <p class="text-sm text-gray-600">用更接近编程的语法写规范</p>
+    </a>
+    <a href="/lessons/tla-invariant" class="block bg-white p-4 rounded-lg shadow hover:shadow-md">
+      <h3 class="font-semibold">3. 不变量与 TLC</h3>
+      <p class="text-sm text-gray-600">如何检查系统是否永远保持正确</p>
+    </a>
+    <a href="/lessons/tla-agent" class="block bg-white p-4 rounded-lg shadow hover:shadow-md">
+      <h3 class="font-semibold">4. Agent 状态机实践</h3>
+      <p class="text-sm text-gray-600">完成-庆祝-保存 的时序 bug</p>
+    </a>
+  </div>
+</Base>

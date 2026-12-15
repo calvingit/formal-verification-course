@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Lean 4 模块">
+  <h1 class="text-3xl font-bold mb-6">Lean 4 模块：定理证明与语义契约</h1>
+  <p class="mb-6 text-gray-600">学习命题即类型、tactics，以及如何为程序和工作流建立可机器检查的证明。</p>
+
+  <div class="space-y-4">
+    <a href="/lessons/lean-intro" class="block bg-white p-4 rounded-lg shadow hover:shadow-md">
+      <h3 class="font-semibold">1. Lean 4 基础</h3>
+      <p class="text-sm text-gray-600">类型、命题、rfl 与第一个证明</p>
+    </a>
+    <a href="/lessons/lean-tactics" class="block bg-white p-4 rounded-lg shadow hover:shadow-md">
+      <h3 class="font-semibold">2. 核心 Tactics</h3>
+      <p class="text-sm text-gray-600">intro、exact、rw、simp、induction</p>
+    </a>
+    <a href="/lessons/lean-program" class="block bg-white p-4 rounded-lg shadow hover:shadow-md">
+      <h3 class="font-semibold">3. 程序验证</h3>
+      <p class="text-sm text-gray-600">为函数写规范并证明</p>
+    </a>
+    <a href="/lessons/lean-agent" class="block bg-white p-4 rounded-lg shadow hover:shadow-md">
+      <h3 class="font-semibold">4. Agent 工作流 pre/post</h3>
+      <p class="text-sm text-gray-600">语义一致性证明示例</p>
+    </a>
+  </div>
+</Base>

@@ -1,0 +1,35 @@
+---
+const { title = "TLA+ & Lean 4 形式化验证课程" } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="generator" content={Astro.generator} />
+  <title>{title}</title>
+  <link rel="stylesheet" href="/src/styles/global.css" />
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen">
+  <header class="bg-white shadow-sm">
+    <nav class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-blue-600">形式化验证课程</a>
+      <div class="space-x-4">
+        <a href="/" class="hover:text-blue-600">首页</a>
+        <a href="/tla" class="hover:text-blue-600">TLA+</a>
+        <a href="/lean" class="hover:text-blue-600">Lean 4</a>
+        <a href="/compare" class="hover:text-blue-600">对比</a>
+        <a href="/progress" class="hover:text-blue-600">进度</a>
+      </div>
+    </nav>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <slot />
+  </main>
+  <footer class="border-t mt-12 py-6 text-center text-sm text-gray-500">
+    <p>TLA+ & Lean 4 交互式学习课程 · 基于 Astro</p>
+    <p class="mt-1">面向 AI Agent 开发中的形式化验证实践</p>
+  </footer>
+</body>
+</html>

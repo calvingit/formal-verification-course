@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="TLA+ & Lean 4 形式化验证交互课程">
+  <section class="text-center py-12">
+    <h1 class="text-4xl font-bold mb-4">系统学习 TLA+ 与 Lean 4</h1>
+    <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+      面向 AI Agent 开发者的形式化验证入门课程。掌握模型检验与定理证明，为并发状态机、工作流语义和代码不变量提供确定性保证。
+    </p>
+    <div class="flex justify-center gap-4">
+      <a href="/tla" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">开始 TLA+ 模块</a>
+      <a href="/lean" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">开始 Lean 4 模块</a>
+    </div>
+  </section>
+
+  <section class="grid md:grid-cols-2 gap-8 my-12">
+    <div class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-2xl font-semibold mb-3 text-blue-600">TLA+</h2>
+      <p class="mb-4">Temporal Logic of Actions。用模型检验穷举状态空间，发现并发、时序、竞态中的隐藏 bug。</p>
+      <ul class="list-disc list-inside text-sm space-y-1 text-gray-700">
+        <li>PlusCal 入门</li>
+        <li>不变量与模型检查</li>
+        <li>多进程与交错</li>
+        <li>Agent 状态机实践</li>
+      </ul>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-2xl font-semibold mb-3 text-green-600">Lean 4</h2>
+      <p class="mb-4">依赖类型定理证明器。写证明、内核检查，保证普遍性质与语义契约。</p>
+      <ul class="list-disc list-inside text-sm space-y-1 text-gray-700">
+        <li>类型与命题即类型</li>
+        <li>基础 tactics</li>
+        <li>程序验证</li>
+        <li>工作流 pre/post 条件</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-white p-6 rounded-xl shadow">
+    <h2 class="text-2xl font-semibold mb-4">课程特色</h2>
+    <ul class="space-y-2">
+      <li>✅ 交互式代码示例与逐步解释</li>
+      <li>✅ 本地进度追踪（localStorage）</li>
+      <li>✅ 直接链接官方 Playground</li>
+      <li>✅ 对比表与混合使用建议</li>
+      <li>✅ 面向 AI Agent 的真实应用场景</li>
+    </ul>
+  </section>
+</Base>
